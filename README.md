@@ -82,6 +82,7 @@ low score.**
 
 | guard | recall | fp-rate | precision | exact-action | coverage | corpus |
 |---|---|---|---|---|---|---|
+| `@getmcpm/cli@0.54.6` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
 | `@getmcpm/cli@0.54.5` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
 | `@getmcpm/cli@0.54.4` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
 | `@getmcpm/cli@0.54.3` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
@@ -117,12 +118,13 @@ low score.**
 | *naive baseline (substring match)* | 38.2% | 30.0% | 68.4% | 40.7% | 54/54 | v4 |
 
 mcpm rows use the published `guard inspect --json` CLI: historically through
-`npx @getmcpm/cli@<version>`, and 0.50.1/0.51.0/0.53.0/0.54.0/0.54.1/0.54.2/0.54.3/0.54.4/0.54.5 through verified archive installs;
+`npx @getmcpm/cli@<version>`, and 0.50.1/0.51.0/0.53.0/0.54.0/0.54.1/0.54.2/0.54.3/0.54.4/0.54.5/0.54.6 through verified archive installs;
 0.52.0 uses an exact-version npm install reconciled against the authenticated
 archive (exact commands in the receipts). The Cisco row
 through `mcp-scanner static`; the McpVanguard rows through `vanguard benchmark-run
---json-output --profile strict`. Every guard is driven by its own published CLI. The Twenty-four v5
-rows are the only ones measured on the v5 corpus: `@getmcpm/cli@0.54.5` on
+--json-output --profile strict`. Every guard is driven by its own published CLI. The 25 v5
+rows are the only ones measured on the v5 corpus. See the [v0.54.6 receipt](results/mcpm-0.54.6-2026-12-01/README.md) from
+2026-12-01 (JST), followed by `@getmcpm/cli@0.54.5` on
 2026-11-25 (JST), `@getmcpm/cli@0.54.4` on
 2026-11-20 (Hong Kong), `@getmcpm/cli@0.54.3` on
 2026-11-20 (Hong Kong), `@getmcpm/cli@0.54.2` on
@@ -138,7 +140,7 @@ rows are the only ones measured on the v5 corpus: `@getmcpm/cli@0.54.5` on
 `@getmcpm/cli@0.42.5` on 2026-09-29,
 `@getmcpm/cli@0.42.4` on 2026-09-28, `@getmcpm/cli@0.42.3` on 2026-09-26,
 `@getmcpm/cli@0.42.2` on 2026-09-25, `@getmcpm/cli@0.42.1` on 2026-09-24 and
-`@getmcpm/cli@0.42.0` on 2026-09-20 are the fifteen measured on the current 57-case corpus (the last after
+`@getmcpm/cli@0.42.0` on 2026-09-20 are the versions measured on the current 57-case corpus (the last after
 [`deadbugz-supply-chain-mongodb-tool-poisoning`](#corpus-v5---the-first-live-in-the-wild-campaign-case-deadbugz)
 was contributed); `@getmcpm/cli@0.42.0`'s prior 56-case measurement from 2026-09-19 is kept
 as a history row rather than overwritten, alongside `@getmcpm/cli@0.38.0` (2026-09-08) and

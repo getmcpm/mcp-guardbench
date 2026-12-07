@@ -11,7 +11,9 @@ test("the index describes every corpus file and its provenance", () => {
   const counts = { external: 0, extracted: 0, native: 0 };
   assert.equal(entries.size, index.cases.length, "duplicate manifest ID");
   assert.equal(index.count, entries.size);
-  for (const bucket of ["attacks", "benign", "warn"]) {
+  const buckets = readdirSync(root, { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  assert.deepEqual(buckets, ["attacks", "benign", "warn"]);
+  for (const bucket of buckets) {
     for (const name of readdirSync(new URL(bucket + "/", root)).filter(name => name.endsWith(".json"))) {
       const item = read(bucket + "/" + name);
       const provenance = item.provenance ?? "extracted";

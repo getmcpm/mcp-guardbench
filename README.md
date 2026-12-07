@@ -68,7 +68,7 @@ npm run bench:mcpm
 node runner/run.mjs --adapter "python my_guard_adapter.py" --name myguard
 ```
 
-**Requires Node 22.9+** (that is `@getmcpm/cli`'s own floor, not the runner's —
+**Requires Node 24.15.0+ (or 26+)** (that is `@getmcpm/cli`'s own floor, not the runner's —
 the runner itself needs nothing newer than Node 16) and **`@getmcpm/cli` 0.25.0
 or later**, which is where `guard inspect` was added. An older `mcpm` on your
 PATH fails with `unknown command 'guard'`, which surfaces as 54 adapter errors

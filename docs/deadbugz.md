@@ -197,7 +197,7 @@ reproduces the same `pass` as (a) — no install, and a pasted frame of your own
 same path. It cannot show the block in (b): `pins.ts`, `drift.ts`, and `run-inner.ts` are
 not part of the bundle, and the project's own plan says so directly —
 "the same-session pin/drift defense — the part that catches a Deadbugz-style flip — needs
-the relay" (`guard-playground/docs/PLAN.md`, line 49-50). The playground is a demo of the
+the relay" (`guard-playground/docs/PLAN.md`, Doctrine constraints #3). The playground is a demo of the
 stateless floor, not the stateful defense that actually closed this.
 
 ## What a reader can do with this

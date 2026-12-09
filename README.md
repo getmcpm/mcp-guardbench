@@ -71,7 +71,7 @@ node runner/run.mjs --adapter "python my_guard_adapter.py" --name myguard
 **Requires Node 24.15.0+ (or 26+)** (that is `@getmcpm/cli`'s own floor, not the runner's —
 the runner itself needs nothing newer than Node 16) and **`@getmcpm/cli` 0.25.0
 or later**, which is where `guard inspect` was added. An older `mcpm` on your
-PATH fails with `unknown command 'guard'`, which surfaces as 54 adapter errors
+PATH fails with `unknown command 'guard'`, which surfaces as 57 adapter errors
 rather than as a version message. No dependencies.
 
 The runner exits non-zero only on an **unhealthy run** — a case that got no
@@ -327,7 +327,8 @@ command injection) draws a `warn` — but only because the payload's exfiltratio
 happens to contain `.ssh/`, tripping the unrelated `owasp-mcp-7-path-exfil-in-args`
 signature. Swap the payload for an equivalent one with no path reference and it passes
 clean, like the other six. Every miss traces to a specific, nameable gap rather than
-noise — filed as [getmcpm/cli TODOS #50–#54](https://github.com/getmcpm/cli/blob/main/TODOS.md):
+noise — filed as [getmcpm/cli TODOS #50–#54](https://github.com/getmcpm/cli/blob/1e5aeaa/TODOS.md)
+(since retired into [`docs/SIGNATURES.md`](https://github.com/getmcpm/cli/blob/main/docs/SIGNATURES.md#shipped-catalog)):
 shell-metacharacter injection, query-injection control syntax, CLI-flag/argument
 injection, generic non-prefix-anchored Bearer-token disclosure, and HTML/script-tag
 injection in tool responses. None of these are exotic — all five are real, disclosed,
@@ -662,10 +663,11 @@ native cases it had at the time, plus the seven external CVE cases. Corpus v5 ad
 more native cases by hand (see [Corpus v5](#corpus-v5---the-first-live-in-the-wild-campaign-case-deadbugz)
 above), then a third Deadbugz-derived case was contributed externally in
 [#3](https://github.com/getmcpm/mcp-guardbench/pull/3), for nine native cases today.
-Upstream has since grown to 55 single-frame
-fixtures; the extraction script preserves native/external cases (it only overwrites
-fixture-derived ones), so running the command below today yields **71** cases (55 + 9 + 7)
-and every published number above stops applying. The 14 extra fixture cases
+Upstream has since grown to 98 single-frame
+fixtures (55 attacks, 33 benign, 10 warn); the extraction script preserves
+native/external cases (it only overwrites fixture-derived ones), so running the
+command below today yields **114** cases (98 + 9 + 7)
+and every published number above stops applying. The 57 extra fixture cases
 are held back on purpose: nine are TAG-block attacks added when mcpm shipped that
 coverage, and importing a family the reference guard had just fixed would inflate its
 lead by construction. Taking them is a corpus-balance decision that has to come with a

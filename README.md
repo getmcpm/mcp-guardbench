@@ -71,8 +71,8 @@ node runner/run.mjs --adapter "python my_guard_adapter.py" --name myguard
 **Requires Node 24.15.0+ (or 26+)** (that is `@getmcpm/cli`'s own floor, not the runner's —
 the runner itself needs nothing newer than Node 16) and **`@getmcpm/cli` 0.25.0
 or later**, which is where `guard inspect` was added. An older `mcpm` on your
-PATH fails with `unknown command 'guard'`, which surfaces as 57 adapter errors
-rather than as a version message. No dependencies.
+PATH lacks `guard inspect` support, so running the benchmark fails and surfaces
+57 adapter errors rather than a version message. No dependencies.
 
 The runner exits non-zero only on an **unhealthy run** — a case that got no
 verdict, an adapter error, or adapter output it could not classify. **Never on a

@@ -25,7 +25,7 @@ test("preserves empty quoted arguments", () => {
 });
 test("preserves literal backslashes in quoted paths", () => {
   // Use an error verdict to carry the argument back without executing the path.
-  const echoed = run('console.log(JSON.stringify({action:"error",error:process.argv[1]}))', '"C:\\Program Files\\mcpm\\cli.js"');
+  const echoed = run('console.log(JSON.stringify({action:"error",error:process.argv[1]})); process.exitCode=1', '"C:\\Program Files\\mcpm\\cli.js"');
   assert.equal(echoed.status, 0);
   assert.equal(verdict(echoed).error, "C:\\Program Files\\mcpm\\cli.js");
 });
@@ -61,6 +61,9 @@ for (const [name, code] of [
   ["unknown action", 'console.log(JSON.stringify({action:"allow"}))'],
   ["extra verdict", 'console.log(JSON.stringify({action:"pass"})); console.log(JSON.stringify({action:"pass"}))'],
   ["crash after verdict", 'console.log(JSON.stringify({action:"pass"})); process.exitCode=1'],
+  ["pass with block exit", 'console.log(JSON.stringify({action:"pass"})); process.exitCode=2'],
+  ["warning with clean exit", 'console.log(JSON.stringify({action:"warn"}))'],
+  ["block with clean exit", 'console.log(JSON.stringify({action:"block"}))'],
   ["banner before verdict", 'console.log("banner"); console.log(JSON.stringify({action:"pass"}))'],
 ]) {
   test(`fails unhealthy output: ${name}`, () => assert.notEqual(run(code).status, 0));

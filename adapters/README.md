@@ -36,7 +36,8 @@ The runner spawns your adapter once and speaks NDJSON over stdio:
     that correlate positionally (the reference one does) cannot tolerate a stray
     banner or notice on stdout — logs go to stderr.
   - Exit **0** unless your adapter believes its own results are untrustworthy; a
-    non-zero exit is recorded as an anomaly and fails the run.
+    non-zero exit or signal termination is recorded as an anomaly and fails the
+    run, even when every case received a verdict.
 - Order-independent: the runner matches verdicts to cases by `id`, so you may
   buffer, reorder, or stream.
 - Write anything else (logs) to **stderr**. Non-verdict stdout is *not* ignored —
@@ -79,6 +80,10 @@ MCPM_CMD="npx --yes @getmcpm/cli@0.27.0 guard inspect --json" \
 empty quoted arguments and literal backslashes inside quotes). It does not run a
 shell or expand variables; unquoted backslash escapes and unclosed quotes are
 rejected. Quote paths containing spaces or literal backslashes.
+
+The adapter checks the CLI exit code against the verdicts. Any block requires
+exit 2. Otherwise a warning or error requires exit 1, and a clean run requires
+exit 0. A mismatch fails the benchmark even with full coverage.
 
 A high reference score is **construction, not evidence** — the corpus was
 extracted from mcpm's own CI fixtures, so it is expected and is *not* a claim of

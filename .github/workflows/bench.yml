@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Test adapter contract
+      - name: Test corpus, adapter and runner contracts
         run: npm test
 
       # Scored through the PUBLISHED CLI, exactly as any third-party guard would
@@ -37,8 +37,8 @@ jobs:
       # under test, and pinning it would hide exactly the regression this weekly
       # run exists to catch. Pin the version when producing a citable scoreboard.
       #
-      # The runner fails ONLY on incomplete coverage (a case with no verdict, or
-      # an adapter error). It deliberately does NOT fail on a low score: a new
+      # Incomplete coverage fails the run. Adapter anomalies can also fail a
+      # fully scored run. A low score alone is allowed because a new
       # case that the guard under test misses is the corpus growing, and failing
       # CI for it would create pressure to only add cases that already pass.
       - name: Score latest published @getmcpm/cli

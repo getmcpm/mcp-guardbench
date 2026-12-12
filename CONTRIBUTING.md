@@ -28,9 +28,9 @@ every case and writes a scoreboard to `out/`.
 ## What counts as a good contribution
 
 A case the guard under test **misses** is a welcome contribution — it's the corpus
-growing, not a failure. CI (`bench.yml`) fails only on incomplete coverage (a case
-with no verdict, or an adapter error), never on a low score, so you don't need the
-guard to pass your case for the PR to be mergeable.
+growing, not a failure. CI (`bench.yml`) checks the corpus index and runner and
+adapter contracts. Incomplete coverage, adapter failures and output anomalies
+fail the benchmark. A low score alone never fails it.
 
 Scoreboard rows in `README.md` are re-measured by maintainers after any corpus
 change; contributors don't need to update them.

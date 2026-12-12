@@ -147,9 +147,9 @@ await new Promise((resolve) => {
   };
   rl.on("close", bump);
   child.on("close", (code, signal) => {
-    const expectedOne = code === 1 && hasWarnOrError && !hasBlock && i === ids.length && unexpectedLines.length === 0;
-    if (code !== 0 && code !== 2 && !expectedOne) {
-      process.stderr.write(`adapter: guard exited ${signal ?? code}; results are not trustworthy\n`);
+    const expected = hasBlock ? 2 : hasWarnOrError ? 1 : 0;
+    if (code !== expected || i !== ids.length) {
+      process.stderr.write(`adapter: guard exited ${signal ?? code}, expected ${expected} with ${ids.length} verdicts; received ${i}\n`);
       process.exitCode = 1;
     }
     bump();

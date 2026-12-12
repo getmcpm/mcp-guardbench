@@ -108,8 +108,10 @@ async function runAdapter(cmd, cases) {
     // adapter does this when the guard writes stdout it could not classify, so
     // positional correlation may have shifted). Surfacing it is what keeps the
     // adapter's judgement from being silently overruled by a clean scoreboard.
-    child.on("close", (code) => {
-      if (code !== 0 && code !== null) {
+    child.on("close", (code, signal) => {
+      if (signal) {
+        anomalies.push(`adapter terminated by ${signal}`);
+      } else if (code !== 0) {
         anomalies.push(`adapter exited ${code} — it reported the run as untrustworthy`);
       }
       resolve();
@@ -340,9 +342,8 @@ if (anomalies.length) console.log(`anomalies: ${anomalies.length} (see scoreboar
 console.log(`\n${mdPath}`);
 
 // ---- exit status ----------------------------------------------------------
-// Non-zero on INCOMPLETE COVERAGE only — a case that got no verdict or an
-// adapter error means the harness is broken, and a partial scoreboard read as a
-// full one is the failure mode that quietly overstates a guard.
+// Incomplete coverage and adapter anomalies both fail the run. A process
+// failure can occur even after every verdict arrived.
 //
 // Deliberately NOT gated on the score. A new case that the guard under test
 // misses is the benchmark working as intended (that is how the corpus grows);

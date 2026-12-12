@@ -68,15 +68,15 @@ npm run bench:mcpm
 node runner/run.mjs --adapter "python my_guard_adapter.py" --name myguard
 ```
 
-**Requires Node 24.15.0+ (or 26+)** (that is `@getmcpm/cli`'s own floor, not the runner's —
+**Requires Node `^24.15.0 || >=26.0.0`** (the current `@getmcpm/cli` requirement —
 the runner itself needs nothing newer than Node 16) and **`@getmcpm/cli` 0.25.0
 or later**, which is where `guard inspect` was added. An older `mcpm` on your
-PATH lacks `guard inspect` support, so running the benchmark fails and surfaces
-57 adapter errors rather than a version message. No dependencies.
+PATH lacks `guard inspect` support. The run fails, and the guard may print a
+command or option error. The runner has no package dependencies.
 
 The runner exits non-zero only on an **unhealthy run** — a case that got no
-verdict, an adapter error, or adapter output it could not classify. **Never on a
-low score.**
+verdict, an adapter error, an output anomaly, or an adapter that exits non-zero
+or is terminated by a signal. A low score alone always passes.
 
 ### Current baseline
 
@@ -690,10 +690,9 @@ pin) need a stateful adapter contract; the single-frame v1 contract omits them.
 
 Every scoreboard also reports `coverage` — how many cases actually got a verdict
 — and a **partial run is banner-marked at the top of the markdown**. Read that
-first. Every rate is computed over only the cases that answered, so an adapter
-that drops the cases it would fail otherwise reports a clean 100%; that is the
-failure mode that quietly overstates a guard, and it is why an unhealthy run is
-the one thing that fails CI.
+first. Every rate uses only the scored cases. Dropping hard cases can inflate
+those rates. Check `anomalies` as well, since a process failure can invalidate
+the run even when `coverage.complete` is true.
 
 `coverage` splits three ways, and the distinction is load-bearing:
 
@@ -707,7 +706,7 @@ the one thing that fails CI.
   are health problems and they fail CI.
 
 `answered = scored + unsupported`. A run where `answered` is less than the corpus is
-unhealthy; a run where `scored` is less than `answered` is merely **partial scope**, and
+unhealthy. An otherwise healthy run with abstentions has **partial scope**, and
 its rates describe only the slice it accepted. `scoredFraction` tells you how big that
 slice was — read it before comparing two guards' numbers to each other.
 

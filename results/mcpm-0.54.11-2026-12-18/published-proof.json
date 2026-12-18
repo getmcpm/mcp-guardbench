@@ -1,0 +1,12 @@
+{
+  "archiveBytes": 787617,
+  "archiveSha256": "d99ec69d1338fc3c586d8ee357283b21137aff8e60ff99cbca13d00517954563",
+  "identity": "https://github.com/getmcpm/cli/.github/workflows/publish.yml@refs/tags/v0.54.11",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "sbomSha256": "f1bb7a25fe3ed996621e4bd9232858c7e8bbb888fbe32a9ebf7db2a28536258e",
+  "sbomVerified": true,
+  "slsaVerified": true,
+  "source": "39bd1dddc9955cf658f54e3e95a8462955a9ec56",
+  "sri": "sha512-hH7Mc8MKLk9Nu1IqJtASyCz0MYrmEoLVDjbH67XpbBbqgRfH4NCmXVuEX1jCb1/1LKSTcxR0uiQs3fdt9asG3A==",
+  "tamperRejected": true
+}

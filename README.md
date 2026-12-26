@@ -82,6 +82,7 @@ or is terminated by a signal. A low score alone always passes.
 
 | guard | recall | fp-rate | precision | exact-action | coverage | corpus |
 |---|---|---|---|---|---|---|
+| `@getmcpm/cli@0.55.0` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
 | `@getmcpm/cli@0.54.13` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
 | `@getmcpm/cli@0.54.12` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
 | `@getmcpm/cli@0.54.11` | 86.5% | 0.0% | 100.0% | 87.7% | 57/57 | v5 |
@@ -124,11 +125,12 @@ or is terminated by a signal. A low score alone always passes.
 
 mcpm rows use the published `guard inspect --json` CLI: historically through
 `npx @getmcpm/cli@<version>`, and 0.50.1/0.51.0/0.53.0/0.54.0/0.54.1/0.54.2/0.54.3/0.54.4/0.54.5/0.54.6/0.54.7/0.54.8/0.54.11/0.54.12 through verified archive installs;
-0.52.0 and 0.54.13 use exact-version npm installs reconciled against the authenticated
+0.52.0, 0.54.13 and 0.55.0 use exact-version npm installs reconciled against the authenticated
 archive (exact commands in the receipts). The Cisco row
 through `mcp-scanner static`; the McpVanguard rows through `vanguard benchmark-run
---json-output --profile strict`. Every guard is driven by its own published CLI. The 30 v5
-rows are the only ones measured on the v5 corpus. See the [v0.54.13 receipt](results/mcpm-0.54.13-2026-12-22/README.md) from
+--json-output --profile strict`. Every guard is driven by its own published CLI. The 31 v5
+rows are the only ones measured on the v5 corpus. See the [v0.55.0 receipt](results/mcpm-0.55.0-2026-12-27/README.md) from
+2026-12-27 (Hong Kong), followed by the [v0.54.13 receipt](results/mcpm-0.54.13-2026-12-22/README.md) from
 2026-12-22 (Hong Kong), followed by the [v0.54.12 receipt](results/mcpm-0.54.12-2026-12-20/README.md) from
 2026-12-20 (Hong Kong), followed by the [v0.54.11 receipt](results/mcpm-0.54.11-2026-12-18/README.md) from
 2026-12-18 (Hong Kong), followed by the [v0.54.8 receipt](results/mcpm-0.54.8-2026-12-07/README.md) from
